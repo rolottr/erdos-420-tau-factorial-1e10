@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verify.py",
+  "script_sha256": "a1a465390d6a7b4f52eacbeff0bc0f6015e766c6a86dd4b982ca3422bc38cb99",
+  "status": "pass",
+  "stdout_bytes": 287,
+  "stdout_sha256": "d23002f62a59c673c1f06d730e1b35eba0a152bf92c531f18906f7119d41ee8a",
+  "stdout_tail": "VERIFIED Erdos #420 bands k=1..22 up to N = 9,744,803,446\n  Band 22: cnt=6,159,890,600, ge2=4,885,015,468, lt32=608,238,328, min=1.000140388948@9,258,524,829, max=426.743674233858@4,994,953,420\n  First empty 1/1000 bin: 91.032 (hit_bins=143,445, hist_hash=cd3715e7443be070)\nRESULT: PASS\n",
+  "stdout_truncated": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 0.619
+}
