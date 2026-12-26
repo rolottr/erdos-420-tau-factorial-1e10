@@ -34,6 +34,18 @@ Two completely independent C++20 engines (Engine A: zero-division product sieve 
 
 Notice that while $C = 1$ minima plunge steadily toward $1$ (`1.000140389` at $9.26 \cdot 10^9$) and $C = 3$ minima diverge linearly in $\log F$ (`361.46 -> 615.83`), $C = 2$ minima exhibit pronounced non-monotonic drops (`436k -> 385k -> 126k -> 773k -> 418k -> 730k -> 1.68M`) driven by clusters of near-prime/semiprime runs while trending clearly upward toward $\infty$.
 
+## Exact Zero-Floating-Point Resolution of Borderline Values (Band 22 & All Bands)
+
+Because
+$$F(\ln n, n) = \frac{\tau((n+k)!)}{\tau(n!)} = \prod_{p \mid \prod_{j=1}^k (n+j)} \frac{v_p((n+k)!) + 1}{v_p(n!) + 1} = \frac{P}{Q} \in \mathbb{Q},$$
+every threshold test $F(\ln n, n) \lessgtr \frac{a}{b}$ reduces to an **exact arbitrary-precision integer comparison** $bP \lessgtr aQ$ with zero floating-point arithmetic.
+
+An exhaustive scan of all 22 bands ($3 \le n \le 9{,}744{,}803{,}446$) for every value within $10^{-8}$ of $\ln(3/2)$ or $\ln(2)$ confirms:
+- **Unique integer across all 22 bands within $10^{-10}$ of $3/2$:** **$n = 6{,}821{,}193{,}151$** in **band 22** ($k = 22$, 49 distinct primes dividing $\prod_{j=1}^{22}(n+j)$). Exact integer arithmetic yields the 184-digit reduced rational $F(\ln n, n) = P/Q$ with
+  $$2P - 3Q = -8375782196825155822875052068318290001753791941414931059849315769628820669720516147372508354318589811829241102946333477512297235910270743338806558589582134054403250766971771 < 0,$$
+  so $F(\ln n, n) - \tfrac{3}{2} \approx -3.000221 \times 10^{-12} < 0$. Thus $n = 6{,}821{,}193{,}151$ is **strictly below $3/2$**, and the band-22 count `#(F < 3/2) = 608,238,328` (already decided by exact big-integer multiplication in both C++20 engines) is **100% exact and unchanged**.
+- **All 14 values across bands $k = 1\dots 22$ with $|\ln F - \ln t| < 10^{-9}$ ($t \in \{3/2, 2\}$)** (3 exact equalities $F = 2$ in band $k = 1$ at $n = 3, 4, 6$, plus 11 strict inequalities across bands $16, 20, 21, 22$; next closest to $3/2$ is $n = 8{,}555{,}439{,}238$ in band 22 with $F - 3/2 \approx +3.625 \times 10^{-10} > 0$) are archived in `data/census.json` (`borderline_exact_checks`) and independently re-certified with zero floating-point operations by `verify.py` (including a planted-fault negative control flipping the band-22 decision at $n = 6{,}821{,}193{,}151$).
+
 ## Verification
 ```sh
 python3 verify.py
